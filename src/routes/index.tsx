@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Calendar, ArrowRight } from 'lucide-react'
+import { Calendar, ArrowRight, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { GitHubHeatmap } from '../components/github-heatmap'
 import { DitherSky } from '../components/dither-sky'
@@ -356,9 +356,10 @@ function ProjectModal({ project, onClose }: { project: Project, onClose: () => v
               <button
                 type="button"
                 onClick={onClose}
-                className="dither-control relative overflow-hidden rounded-full border border-app-modal-border bg-app-surface-2 px-3 py-2 text-xs text-app-text-muted transition-colors hover:bg-app-surface-hover hover:text-app-heading"
+                aria-label="Close project modal"
+                className="dither-control relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-app-modal-border bg-app-surface-2 text-app-text-muted transition-colors hover:bg-app-surface-hover hover:text-app-heading"
               >
-                Close
+                <X aria-hidden="true" size={18} strokeWidth={1.8} />
               </button>
             </motion.div>
 
