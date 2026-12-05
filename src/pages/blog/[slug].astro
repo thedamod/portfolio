@@ -1,6 +1,6 @@
 ---
 import AppShell from '../../layouts/AppShell.astro'
-import { blogMetadata, getBlogBySlug } from '../../content/blog-metadata'
+import { blogMetadata } from '../../content/blog-metadata'
 
 export function getStaticPaths() {
   return blogMetadata.map((blog) => ({
@@ -9,11 +9,14 @@ export function getStaticPaths() {
   }))
 }
 
-const blog = Astro.props.blog ?? getBlogBySlug(Astro.params.slug ?? '')
+const { blog } = Astro.props
 ---
 
 <AppShell
-  title={`${blog?.title ?? 'Blog Post'} | Abhiram`}
-  description={blog?.description ?? `Read ${blog?.title ?? 'Blog Post'} by Abhiram.`}
-  initialUrl={`/blog/${Astro.params.slug ?? ''}`}
+  title={`${blog.title} | Abhiram`}
+  description={blog.description ?? `Read ${blog.title} by Abhiram.`}
+  ogCard={`blog-${blog.slug}`}
+  ogTitle={blog.shareTitle ?? blog.title}
+  ogType="article"
+  initialUrl={`/blog/${blog.slug}`}
 />

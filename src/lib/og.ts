@@ -1,3 +1,6 @@
+export const socialImageWidth = 1200
+export const socialImageHeight = 630
+
 const fallbackOrigin = 'https://damod.space'
 
 export function getSiteOrigin() {
@@ -16,12 +19,6 @@ export function getSiteOrigin() {
   return fallbackOrigin
 }
 
-export function getOgImageUrl(title: string, tags: string[] = []) {
-  const params = new URLSearchParams({ title })
-
-  if (tags.length > 0) {
-    params.set('tags', tags.join(','))
-  }
-
-  return `${getSiteOrigin()}/api/og?${params.toString()}`
+export function getOgImageUrl(card: string) {
+  return new URL(`/social/${card}.png`, getSiteOrigin()).href
 }

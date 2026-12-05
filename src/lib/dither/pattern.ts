@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-import { getThresholdMap } from "@/lib/dither/matrices";
-import type { DitherMatrix } from "@/lib/dither/matrices";
+import { getThresholdMap } from "./matrices";
+import type { DitherMatrix } from "./matrices";
 
 /**
  * Static dithers without a canvas: an SVG `<pattern>` for chart fills and a

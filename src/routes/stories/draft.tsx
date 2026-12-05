@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { getOgImageUrl } from '../../lib/og'
 
 export const Route = createFileRoute('/stories/draft')({
   head: () => {
@@ -12,7 +13,9 @@ export const Route = createFileRoute('/stories/draft')({
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },
         { property: 'og:type', content: 'article' },
+        { property: 'og:image', content: getOgImageUrl('draft') },
         { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: getOgImageUrl('draft') },
         { name: 'twitter:title', content: title },
         { name: 'twitter:description', content: description },
       ],
