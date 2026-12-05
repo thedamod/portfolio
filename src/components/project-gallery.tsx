@@ -35,7 +35,7 @@ export function ProjectGallery({ screenshots, projectTitle }: { screenshots: Pro
         <CarouselContent className="ml-0">
           {screenshots.map((screenshot, index) => (
             <CarouselItem key={screenshot.src} className="pl-0">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-app-border bg-app-surface-2 project-modal-item">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-app-border bg-app-modal-item">
                 <img
                   src={screenshot.src}
                   alt={screenshot.alt}

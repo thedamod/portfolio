@@ -1,15 +1,14 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Calendar, ArrowRight, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { Calendar, ArrowRight } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 import { GitHubHeatmap } from '../components/github-heatmap'
 import { DitherSky } from '../components/dither-sky'
 import { SiteMasthead } from '../components/site-masthead'
-import { ProjectGallery } from '../components/project-gallery'
-import { smoothEase } from '../components/motion-utils'
+import { ProjectGrid } from '../components/project-grid'
 import { getRecentBlogs } from '../content/blog-metadata'
-import { patentWork, profile, homepageProjects, siteDescription, skillGroups, socialLinks, type Project } from '../content/portfolio'
+import { patentWork, profile, homepageProjects, siteDescription, skillGroups, socialLinks } from '../content/portfolio'
 import { getOgImageUrl } from '../lib/og'
+import { usePrefersReducedMotion } from '../lib/dither/motion'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -25,14 +24,14 @@ export const Route = createFileRoute('/')({
         content: siteDescription,
       },
       { property: 'og:type', content: 'website' },
-      { property: 'og:image', content: getOgImageUrl('Abhiram | Student | Founder', ['Portfolio', 'Avenire']) },
+      { property: 'og:image', content: getOgImageUrl('portfolio') },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: 'Abhiram | Student | Founder' },
       {
         name: 'twitter:description',
         content: siteDescription,
       },
-      { name: 'twitter:image', content: getOgImageUrl('Abhiram | Student | Founder', ['Portfolio', 'Avenire']) },
+      { name: 'twitter:image', content: getOgImageUrl('portfolio') },
     ],
   }),
   component: Index,
@@ -46,24 +45,55 @@ function MarginNote({ children }: { children: string }) {
   return <p className="home-margin-note">{children}<span aria-hidden="true" /></p>
 }
 
+function IntroIcon({ label, children }: { label: string; children: ReactNode }) {
+  const [playing, setPlaying] = useState(false)
+  const reducedMotion = usePrefersReducedMotion()
+
+  function play() {
+    if (!reducedMotion) setPlaying(true)
+  }
+
+  return (
+    <button
+      type="button"
+      className="home-intro-action"
+      aria-label={label}
+      data-playing={playing ? '' : undefined}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== 'touch') play()
+      }}
+      onClick={play}
+      onAnimationEnd={(event) => {
+        if (event.target instanceof Element && event.target.hasAttribute('data-intro-motion')) setPlaying(false)
+      }}
+    >
+      {children}
+    </button>
+  )
+}
+
+function WaveHello() {
+  return (
+    <IntroIcon label="Wave hello">
+    <svg className="home-intro-wave" data-intro-motion viewBox="0 0 32 32" aria-hidden="true">
+      <path
+        d="M22.6 27.9c-4.1 2.8-8.5 2.3-11.9-1L5.6 22a1.9 1.9 0 0 1 2.5-2.8l3 2.2-6.2-8.6a1.7 1.7 0 0 1 2.7-2l5.3 6.1-4.7-8.8a1.7 1.7 0 0 1 3-1.6l4.4 7.5-2.9-8.2a1.7 1.7 0 0 1 3.2-1.2l3.3 7.8-.6-6a1.6 1.6 0 0 1 3.2-.4l1 7.6c.2 1.1.6 2.1 1.1 3.1l.9 1.8c1.7 3.3.8 7.2-2.2 9.4Z"
+        fill="#ffc35f"
+        stroke="#9f582b"
+        strokeWidth=".8"
+        strokeLinejoin="round"
+      />
+      <path d="M11.1 21.4c2.1-1.9 5.2-1.8 7 .5" fill="none" stroke="#b26732" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M25 6.5c1.5 1.5 2.4 3.4 2.5 5.5m.8-6.3c1.4 1.6 2.2 3.5 2.4 5.6M2 22.5c1 2 2.5 3.5 4.4 4.5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+    </IntroIcon>
+  )
+}
+
 function Index() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const blogCardClass = 'group flex flex-col gap-2 p-4 -mx-4 dither-card'
   const blogTagClass = 'pill px-2 py-0.5 text-[10px]'
   const recentBlogs = getRecentBlogs(3)
-
-  useEffect(() => {
-    if (!selectedProject) {
-      return
-    }
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.body.style.overflow = previousOverflow
-    }
-  }, [selectedProject])
 
   return (
     <main className="flex flex-col text-sm leading-relaxed">
@@ -90,28 +120,58 @@ function Index() {
         <div className="flex max-w-[38rem] flex-col gap-6 text-[0.95rem] leading-7 text-app-text-muted">
           <div>
             <p>
-              I’m a student who loves <em className="text-app-heading">physics</em> and builds at the intersection of{' '}
-              <em className="text-app-heading">machine learning</em> and{' '}
+              Hi, I'm <span className="whitespace-nowrap">Abhiram <WaveHello />.</span> I like <em className="text-app-heading">physics</em>, and I like
+              building things even more, mostly where{' '}
+              <em className="text-app-heading">machine learning</em> meets{' '}
               <em className="text-app-heading">engineering</em>.
             </p>
           </div>
           <p>
-            I'm studying <em className="text-app-heading">MSc Economics</em> at the{' '}
-            <em className="text-app-heading">BITS Pilani Hyderabad campus</em>, and I'm a{' '}
-            <em className="text-app-heading">full-stack engineer</em> and founder building{' '}
-            <a href="https://avenire.space" className="site-text-link">Avenire</a>
-            .
+            I study <span className="home-intro-topic">
+              <em className="text-app-heading">MSc Economics</em>{' '}
+              <IntroIcon label="Make the economics chart rise">
+                <svg className="text-site-highlight" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19v-3l4-4 4 2v5Z" fill="currentColor" opacity=".24" />
+                  <path d="M4 5v14h16M5 16l4-4 4 2" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path className="home-intro-chart-rise" data-intro-motion d="m13 14 7-5m-4 0h4v4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </IntroIcon>
+            </span> at{' '}
+            <em className="text-app-heading">BITS Pilani Hyderabad</em> and work as a full-stack
+            engineer.
           </p>
-          <div className="home-annotated">
-            <p>
-              I’m reading the <em className="text-app-heading">Deep Residual Learning</em> paper and working on a model for{' '}
-              <em className="text-app-heading">crypto puzzles</em>.
-            </p>
-            <MarginNote>On my desk right now</MarginNote>
-          </div>
           <p>
-            Off the clock: a <em className="text-app-heading">rover</em>, Koenigseggs, and the{' '}
-            guitar.
+            Most of my building time goes into{' '}
+            <span className="home-intro-topic">
+              <a href="https://avenire.space" className="site-text-link">Avenire</a>{' '}
+              <IntroIcon label="Animate the Avenire mark">
+                <img className="home-intro-avenire" data-intro-motion src="/projects/icons/avenire.svg" alt="" width="32" height="32" />
+              </IntroIcon>
+            </span>. Studying
+            shouldn't feel like managing a project, so I'm making a tool that captures what you're
+            working on, helps you find it again, and gets things ready before you ask.
+          </p>
+          <p>
+            Off the clock, it's the <span className="home-intro-topic">
+              <em className="text-app-heading">guitar</em>{' '}
+              <IntroIcon label="Strum the guitar">
+                <svg className="home-intro-guitar" data-intro-motion viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m11.7 12.3 6.1-8.1 2 1.6-6.3 8" stroke="#f2cb91" strokeWidth="2.4" strokeLinecap="round" />
+                  <path d="M5.1 13.8c1.1-.8 2.1-.2 3-.8.7-.5.4-1.7 1.2-2.4 1.1-1 3.2-.3 4.5.9 1.5 1.3 2.2 3.2 1.4 4.5-.6.9-1.7.5-2.4 1.1-.7.7-.2 2-1.3 3-1.6 1.6-4.6 1.1-6.4-.6-1.8-1.7-1.7-4.3 0-5.7Z" fill="#ffc35f" stroke="#9f582b" strokeWidth=".85" />
+                  <path d="m17.5 4.9 1.8-2.2 2.2 1.7-1.8 2.2zM7.1 16.8l2 1.7" fill="#f2cb91" stroke="#9f582b" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="11.1" cy="14.8" r="1.55" fill="#59351f" />
+                </svg>
+                <svg className="home-intro-note home-intro-note-first" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M5 8.5V2l5-1v2.4l-5 1" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+                  <ellipse cx="3.7" cy="8.8" rx="2.3" ry="1.6" fill="currentColor" />
+                </svg>
+                <svg className="home-intro-note home-intro-note-second" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M5 8.5V2c.7 1.3 1.6 2 3.5 2.6" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                  <ellipse cx="3.7" cy="8.8" rx="2.3" ry="1.6" fill="currentColor" />
+                </svg>
+              </IntroIcon>
+            </span>, sketching, good
+            conversations with friends, and admiring how Koenigseggs look.
           </p>
           <p>
             <a href={socialLinks[0]?.href} className="site-text-link">{socialLinks[0]?.value}</a>{' '}
@@ -123,23 +183,16 @@ function Index() {
         </div>
       </section>
 
-      <section id="crafts" className="flex flex-col pt-6">
+      <section id="crafts" className="mt-8">
         <DitherRule />
-        <h2 className="text-xl font-bold py-6">Projects</h2>
+        <h2 className="py-6 text-xl font-bold">Projects</h2>
         <DitherRule />
-        <div className="flex flex-col gap-1 pt-6">
-          {homepageProjects.map((project) => (
-            <ProjectRow
-              key={project.title}
-              project={project}
-              isSelected={selectedProject?.title === project.title}
-              onSelect={() => setSelectedProject(project)}
-            />
-          ))}
+        <div className="pt-6">
+          <ProjectGrid projects={homepageProjects} />
         </div>
-        <div className="flex justify-center mt-6">
-          <Link to="/projects" className="btn-secondary">
-            View all ↗
+        <div className="mt-6 flex justify-center">
+          <Link to="/projects" className="site-text-link items-center gap-2">
+            See all projects <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
       </section>
@@ -229,12 +282,6 @@ function Index() {
       </footer>
 
       <DitherRule />
-
-      <AnimatePresence>
-        {selectedProject ? (
-          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-        ) : null}
-      </AnimatePresence>
     </main>
   )
 }
@@ -247,169 +294,5 @@ function SkillRow({ label, skills }: { label: string; skills: string[] }) {
         {skills.map((skill) => <li key={skill}>{skill}</li>)}
       </ul>
     </div>
-  )
-}
-
-function ProjectRow({
-  project,
-  isSelected,
-  onSelect,
-}: {
-  project: Project
-  isSelected: boolean
-  onSelect: () => void
-}) {
-  return (
-    <div>
-      <motion.button
-        type="button"
-        onClick={onSelect}
-        layoutId={!isSelected ? `project-trigger-${project.title}` : undefined}
-        layout
-        aria-haspopup="dialog"
-        disabled={isSelected}
-        aria-hidden={isSelected}
-        className="relative z-10 group flex w-full items-start sm:items-center gap-4 dither-card p-3 text-left disabled:pointer-events-none disabled:opacity-0"
-      >
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <motion.div layout className="flex items-center gap-2">
-            <ProjectIcon icon={project.icon} title={project.title} />
-            <motion.h3
-              layout
-              className="font-bold text-base text-app-heading"
-            >
-              {project.title}
-            </motion.h3>
-          </motion.div>
-          <motion.p layout className="text-xs text-app-text-muted truncate">
-            {project.summary}
-          </motion.p>
-        </div>
-        <motion.div layout className="hidden sm:flex shrink-0 flex-wrap gap-2">
-          {project.tags.map((tag) => (
-            <motion.span layout key={tag} className="text-[10px] uppercase tracking-[0.18em] text-app-text-subtle">
-              {tag}
-            </motion.span>
-          ))}
-        </motion.div>
-      </motion.button>
-    </div>
-  )
-}
-
-function ProjectIcon({ icon, title }: { icon: string, title: string }) {
-  return (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-app-border/80 bg-app-surface-2 text-app-text-muted">
-      <img src={icon} alt={`${title} icon`} className="project-icon-img h-4 w-4 object-contain" />
-    </div>
-  )
-}
-
-function ProjectModal({ project, onClose }: { project: Project, onClose: () => void }) {
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose()
-      }
-    }
-
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
-
-  return (
-    <motion.div
-      className="fixed inset-0 z-[60] flex items-center justify-center px-4 py-6 sm:px-6"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
-      <button
-        type="button"
-        aria-label="Close project modal"
-        className="absolute inset-0 bg-app-modal-backdrop"
-        onClick={onClose}
-      />
-      <motion.div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="project-modal-title"
-        className="relative z-[80] w-full max-w-6xl max-h-[88vh] overflow-hidden rounded-lg bg-app-modal-surface shadow-2xl project-modal-surface"
-        layoutId={`project-trigger-${project.title}`}
-        layout
-        transition={{ layout: { duration: 0.22, ease: smoothEase } }}
-      >
-        <motion.div layout className="grid max-h-[88vh] lg:grid-cols-[1.1fr_0.9fr]">
-          <motion.div layout className="flex max-h-[88vh] flex-col gap-6 overflow-y-auto p-6 sm:p-8 lg:p-8 lg:col-span-2">
-            <motion.div layout className="flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <motion.div layout className="mt-3 flex items-center gap-3">
-                  <ProjectIcon icon={project.icon} title={project.title} />
-                  <motion.h3 id="project-modal-title" layout className="text-3xl font-bold tracking-tight text-app-heading">
-                    {project.title}
-                  </motion.h3>
-                </motion.div>
-                <motion.p layout className="mt-4 text-sm leading-7 text-app-text-muted">
-                  {project.summary}
-                </motion.p>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close project modal"
-                className="dither-control relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-app-modal-border bg-app-surface-2 text-app-text-muted transition-colors hover:bg-app-surface-hover hover:text-app-heading"
-              >
-                <X aria-hidden="true" size={18} strokeWidth={1.8} />
-              </button>
-            </motion.div>
-
-            {project.screenshots?.length ? (
-              <div className="space-y-3">
-                <ProjectGallery screenshots={project.screenshots} projectTitle={project.title} />
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      className="inline-flex w-fit items-center gap-2 text-xs uppercase tracking-[0.22em] text-app-accent hover:text-app-heading transition-colors"
-                    >
-                      Visit site <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : null}
-                  {project.sourceUrl ? (
-                    <a
-                      href={project.sourceUrl}
-                      className="inline-flex w-fit items-center gap-2 text-xs uppercase tracking-[0.22em] text-app-accent hover:text-app-heading transition-colors"
-                    >
-                      Source <span aria-hidden="true">↗</span>
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            ) : (
-              <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-app-surface-2 project-modal-item">
-                <img src={project.image} alt={project.title} className="absolute inset-0 h-full w-full object-cover object-center" />
-                <div className="absolute inset-0 bg-gradient-to-t from-app-bg/55 via-app-bg/10 to-transparent" />
-              </div>
-            )}
-
-            <ol className="project-modal-divider relative list-decimal space-y-3 pl-5 pt-5 text-sm leading-6 text-app-text-muted marker:text-app-accent-soft">
-              {project.details.map((item) => (
-                <li key={item} className="pl-2">
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ol>
-
-            <motion.div layout className="project-modal-divider relative flex flex-wrap gap-2 pt-5">
-              {project.tags.map((tag) => (
-                <motion.span layout key={tag} className="pill border border-app-accent-soft/25 bg-app-surface-2 text-app-accent-soft">
-                  {tag}
-                </motion.span>
-              ))}
-            </motion.div>
-          </motion.div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
   )
 }

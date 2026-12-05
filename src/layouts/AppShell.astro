@@ -4,10 +4,15 @@ import React from 'react'
 import { renderToString } from 'react-dom/server'
 import { App } from '../App'
 import { createServerRouter } from '../router'
+import { getOgImageUrl, socialImageHeight, socialImageWidth } from '../lib/og'
+import { siteOgCards } from '../lib/og-cards'
 
 const {
   title = 'Abhiram | Student | Founder',
   description = 'Abhiram Damodara is a student at the BITS Pilani Hyderabad campus, pursuing a dual degree course in MSc Economics, and a founder and full-stack engineer building Avenire.space, with early work in robotics, product engineering, and an inventor listing.',
+  ogCard = 'portfolio',
+  ogTitle = siteOgCards.portfolio.title,
+  ogType = 'website',
   initialUrl = `${Astro.url.pathname}${Astro.url.search}${Astro.url.hash}`,
 } = Astro.props
 // The app hydrates its own React root, outside Astro’s client directives.
@@ -17,6 +22,8 @@ const refreshPreamble = import.meta.env.DEV
 const router = createServerRouter(initialUrl)
 await router.load()
 const appHtml = renderToString(React.createElement(App, { router }))
+const ogImage = getOgImageUrl(ogCard)
+const ogImageAlt = `${ogTitle} over a dithered night sky`
 const canonicalUrl = new URL(Astro.url.pathname, 'https://damod.space').toString()
 
 const personJsonLd = {
@@ -94,13 +101,20 @@ const personJsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={socialImageWidth} />
+    <meta property="og:image:height" content={socialImageHeight} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:url" content={canonicalUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />

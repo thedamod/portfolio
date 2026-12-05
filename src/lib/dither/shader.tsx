@@ -538,6 +538,8 @@ export interface DitherShaderProps extends Omit<
    * tuples `vec2` to `vec4`. Names must not start with `u_`.
    */
   uniforms?: DitherUniforms;
+  /** Sample live values for the declared uniforms just before drawing. */
+  sampleUniforms?: (delta: number) => DitherUniforms;
   /** Threshold matrix. Default `"bayer4"`. */
   matrix?: DitherMatrix;
   /** Tones the field snaps to before dithering, 2 to 256. Default: every tone the matrix can draw. */
@@ -587,6 +589,7 @@ export const DitherShader = ({
   field,
   colorField,
   uniforms = NO_UNIFORMS,
+  sampleUniforms,
   matrix = "bayer4",
   levels,
   cell,
@@ -626,13 +629,14 @@ export const DitherShader = ({
     levels: resolvedLevels,
     map,
     paletteKey,
+    sampleUniforms,
     speed,
     uniforms,
   });
-  const drawRef = useRef<(() => void) | null>(null);
+  const drawRef = useRef<((delta?: number) => void) | null>(null);
   useEffect(() => {
-    live.current = { levels: resolvedLevels, map, paletteKey, speed, uniforms };
-    drawRef.current = () => {
+    live.current = { levels: resolvedLevels, map, paletteKey, sampleUniforms, speed, uniforms };
+    drawRef.current = (delta = 0) => {
       const renderer = rendererRef.current;
       const { columns, rows } = sizeRef.current;
       if (!renderer || columns === 0 || rows === 0) {
@@ -643,7 +647,7 @@ export const DitherShader = ({
         levels: live.current.levels,
         rows,
         time: timeRef.current,
-        uniforms: live.current.uniforms,
+        uniforms: live.current.sampleUniforms?.(delta) ?? live.current.uniforms,
       });
       markFrame(true);
     };
@@ -667,7 +671,7 @@ export const DitherShader = ({
       } else if (reducedMotion || !hasRunRef.current) {
         timeRef.current = time;
       }
-      drawRef.current?.();
+      drawRef.current?.(delta);
     },
     { enabled: animate, fps, stillTime, target: rootRef }
   );

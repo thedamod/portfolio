@@ -1,4 +1,4 @@
-import { BLUE_NOISE_64_BASE64 } from "@/lib/dither/blue-noise";
+import { BLUE_NOISE_64_BASE64 } from "./blue-noise";
 
 /**
  * Threshold maps for ordered dithering. A cell is inked when the tone at

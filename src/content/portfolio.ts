@@ -7,11 +7,11 @@ export type ProjectScreenshot = {
 export type Project = {
   title: string
   icon: string
-  image: string
   summary: string
   details: string[]
   tags: string[]
   screenshots?: ProjectScreenshot[]
+  previewCount?: number
   liveUrl?: string
   sourceUrl?: string
   featured?: boolean
@@ -57,8 +57,8 @@ export const skillGroups = {
 export const projects: Project[] = [
   {
     title: 'Avenire',
+    featured: true,
     icon: '/projects/icons/avenire.svg',
-    image: '/projects/backgrounds/banner1.png',
     summary: 'A personal learning system that turns the material you collect into an organized knowledge base. Ruth works in the background to connect sources, prepare insights, and make your next study session easier to start.',
     details: [
       'Capture notes, papers, and other study material in one library.',
@@ -77,7 +77,6 @@ export const projects: Project[] = [
   {
     title: 'Chromium Tools',
     icon: '/projects/icons/tools.svg',
-    image: '/projects/backgrounds/banner1.png',
     summary:
       'A browser-based utility suite for file and text transforms. Each tool is focused so the workflow stays quick and easy to reach.',
     details: [
@@ -91,12 +90,10 @@ export const projects: Project[] = [
       { src: '/projects/screenshots/tools/image-compression.webp', alt: 'Chromium Tools image compression interface', label: 'Image compression workflow' },
     ],
     liveUrl: 'https://tools.damod.space',
-    featured: false,
   },
   {
     title: 'Ruth',
     icon: '/projects/icons/ruth.svg',
-    image: '/projects/backgrounds/banner1.png',
     summary: 'Mobile entry point to your home server — a daemon + Expo app for files, terminal, scripts, and services over a Tailscale link to your PC.',
     details: [
       'Expo mobile dashboard with live CPU, RAM, disk, and uptime stats plus sparklines.',
@@ -106,6 +103,7 @@ export const projects: Project[] = [
       'Connects over Tailscale Serve, tailnet IP, or LAN with token auth and pairing-URL onboarding.',
     ],
     tags: ['React Native', 'Expo', 'Tailscale', 'Home Server'],
+    previewCount: 2,
     screenshots: [
       { src: '/projects/screenshots/ruth/home-dashboard.webp', alt: 'Ruth home dashboard with system stats', label: 'Home dashboard with live stats' },
       { src: '/projects/screenshots/ruth/files.webp', alt: 'Ruth file browser', label: 'File browser on your home machine' },
@@ -117,8 +115,8 @@ export const projects: Project[] = [
   },
   {
     title: 'Rivet',
+    featured: true,
     icon: '/projects/icons/rivet.svg',
-    image: '/projects/backgrounds/banner1.png',
     summary: 'A focused GitHub client for desktop and mobile, bringing repositories, pull requests, issues, and profiles together in one app.',
     details: [
       'Browse repository READMEs, expand folders in place, and open files beside the tree.',
@@ -138,7 +136,6 @@ export const projects: Project[] = [
   {
     title: 'Postbox',
     icon: '/projects/icons/postbox.svg',
-    image: '/projects/backgrounds/banner1.png',
     summary: 'My own full-stack email client — a Next.js web app plus an Expo mobile app sharing one email engine, with Gmail OAuth and IMAP/SMTP sync.',
     details: [
       'Next.js web client plus Expo mobile app sharing one email engine.',
@@ -148,17 +145,16 @@ export const projects: Project[] = [
       'Monorepo with shared email-client and UI packages (pnpm + Turborepo).',
     ],
     tags: ['Email', 'React Native', 'Next.js', 'IMAP/SMTP'],
+    previewCount: 2,
     screenshots: [
       { src: '/projects/screenshots/postbox/inbox.webp', alt: 'Postbox searchable inbox list', label: 'Searchable inbox list' },
       { src: '/projects/screenshots/postbox/reading-view.webp', alt: 'Postbox email reading view', label: 'Focused reading view' },
     ],
     sourceUrl: 'https://github.com/thedamod/postbox',
-    featured: false,
   },
   {
     title: 'Arcaine',
     icon: '/projects/icons/arcaine.svg',
-    image: '/projects/backgrounds/banner1.png',
     summary: 'A tool-using cryptanalysis agent that investigates ciphertexts, tests plausible transformations, and verifies candidate plaintexts instead of settling for a plausible guess.',
     details: [
       'Built as a Qwen3.5-4B LoRA fine-tune on agentic, multi-turn cryptanalysis traces.',
@@ -176,7 +172,6 @@ export const projects: Project[] = [
   {
     title: 'Autonomous Rover',
     icon: '/projects/icons/rover.svg',
-    image: '/projects/backgrounds/banner1.png',
     summary: 'A custom smart rover designed to operate independently with environmental awareness, telemetry, and live obstacle detection.',
     details: [
       'Internet connected control and telemetry.',
@@ -185,8 +180,7 @@ export const projects: Project[] = [
       'Custom frontend dashboard for live interaction.',
     ],
     tags: ['Hardware', 'Control', 'Systems'],
-    featured: false,
   },
 ]
 
-export const homepageProjects: Project[] = projects.filter((project) => project.featured !== false)
+export const homepageProjects: Project[] = projects.filter((project) => project.featured)
