@@ -86,7 +86,7 @@ export const projects: Project[] = [
     ],
     tags: ['LaTeX', 'Yjs', 'Latexmk', 'SyncTeX'],
     screenshots: [
-      { src: '/projects/screenshots/cotex/compiler-error.webp', alt: 'After a failed build, CoTeX opens line 4 of introduction.tex at an undefined LaTeX command', label: 'Jump to a compiler error' },
+      { src: '/projects/screenshots/cotex/compiler-error.webp', alt: 'Full CoTeX workspace showing an undefined LaTeX command on line 4 of introduction.tex beside the last compiled PDF', label: 'Compiler error source and PDF preview' },
       { src: '/projects/screenshots/cotex/pdf-preview.webp', alt: 'CoTeX showing LaTeX source beside a compiled PDF of a demo research paper', label: 'Source and PDF preview' },
     ],
   },
