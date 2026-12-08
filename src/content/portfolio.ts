@@ -37,7 +37,7 @@ export const patentWork = {
 export const heroCopy = {
   intro: 'I’m Abhiram, a full stack developer focused on building precise, high impact products.',
   body1: 'I enjoy working at the intersection of systems, UI, and intelligent tooling, where complex ideas become interactive and usable.',
-  body2: 'Currently, I’m building Avenire, a personal learning system that organizes what you study and lets Ruth work in the background to prepare useful results for your next session.',
+  body2: 'I’m building Avenire, a knowledge workspace that keeps notes and sources together and prepares material for your next study session in the background.',
   liveLabel: 'Live at avenire.space',
   liveUrl: 'https://avenire.space',
 }
@@ -59,18 +59,18 @@ export const projects: Project[] = [
     title: 'Avenire',
     featured: true,
     icon: '/projects/icons/avenire.svg',
-    summary: 'A personal learning system that turns the material you collect into an organized knowledge base. Ruth works in the background to connect sources, prepare insights, and make your next study session easier to start.',
+    summary: 'A knowledge workspace for students and researchers. Keep notes, papers, and tabs in one searchable library, then come back to summaries, revision notes, or practice questions prepared in the background.',
     details: [
-      'Capture notes, papers, and other study material in one library.',
-      'Ruth processes your sources in the background.',
-      'Wake up to organized results and useful connections.',
-      'A push-based workflow that keeps knowledge ready when you need it.',
+      'Save a lecture or PDF from what you already have open and find it later in your library.',
+      'Ask a question and jump back to the source behind the answer.',
+      'Queue a recap or a set of practice questions and pick it up when you come back.',
+      'I’m building toward a shared canvas where you can work with others without locking your files into Avenire.',
     ],
     tags: ['AI', 'Learning', 'Interaction'],
     screenshots: [
       { src: '/projects/screenshots/avenire/shot-home.webp', alt: 'Avenire knowledge library with study material', label: 'Your learning library' },
       { src: '/projects/screenshots/avenire/shot-capture.webp', alt: 'Adding a source to Avenire for background processing', label: 'Capture a source' },
-      { src: '/projects/screenshots/avenire/poster-ruth-cloud.webp', alt: 'Ruth preparing study results in the background', label: 'Ruth works in the background' },
+      { src: '/projects/screenshots/avenire/poster-ruth-cloud.webp', alt: 'Avenire preparing study material in the background', label: 'Background study prep' },
     ],
     liveUrl: 'https://avenire.space',
   },
