@@ -147,9 +147,9 @@ function Index() {
               <IntroIcon label="Animate the Avenire mark">
                 <img className="home-intro-avenire" data-intro-motion src="/projects/icons/avenire.svg" alt="" width="32" height="32" />
               </IntroIcon>
-            </span>. Studying
-            shouldn't feel like managing a project, so I'm making a tool that captures what you're
-            working on, helps you find it again, and gets things ready before you ask.
+            </span>. Studying shouldn't feel like managing a project. I'm building a place
+            for your notes, papers, and tabs that makes them easy to find again and gets your next
+            study session ready before you ask.
           </p>
           <p>
             Off the clock, it's the <span className="home-intro-topic">
