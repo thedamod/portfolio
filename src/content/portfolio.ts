@@ -75,6 +75,22 @@ export const projects: Project[] = [
     liveUrl: 'https://avenire.space',
   },
   {
+    title: 'CoTeX',
+    icon: '/projects/icons/cotex.svg',
+    summary: 'A collaborative LaTeX editor with cached builds, a PDF preview that jumps back to source, and compiler errors that take you straight to the line that broke.',
+    details: [
+      'Edit LaTeX files together with live cursors.',
+      'Reuse build artifacts when inputs match and let Latexmk rebuild changed dependencies.',
+      'Click in the PDF preview to find the matching source in the editor via SyncTeX.',
+      'Select a compiler error to open the file and line it points to, including files pulled in with \\input.',
+    ],
+    tags: ['LaTeX', 'Yjs', 'Latexmk', 'SyncTeX'],
+    screenshots: [
+      { src: '/projects/screenshots/cotex/compiler-error.webp', alt: 'After a failed build, CoTeX opens line 4 of introduction.tex at an undefined LaTeX command', label: 'Jump to a compiler error' },
+      { src: '/projects/screenshots/cotex/pdf-preview.webp', alt: 'CoTeX showing LaTeX source beside a compiled PDF of a demo research paper', label: 'Source and PDF preview' },
+    ],
+  },
+  {
     title: 'Chromium Tools',
     icon: '/projects/icons/tools.svg',
     summary:
