@@ -49,9 +49,9 @@ export const socialLinks = [
 ]
 
 export const skillGroups = {
-  Frontend: ['React', 'Next', 'Tailwind', 'Shadcn', 'Motion', 'Typescript', 'Javascript', 'Zustand'],
-  Backend: ['Express', 'Node', 'PostgreSQL', 'Redis', 'Railway', 'AI SDK', 'Codex'],
-  Tools: ['Git', 'Github', 'Postman', 'Vercel'],
+  'Apps · Rivet': ['Desktop UI', 'Mobile UI', 'GitHub API'],
+  'Search · Avenire': ['PDF indexing', 'Transcript search', 'Job scheduling'],
+  'Editor tooling · CoTeX': ['Live cursors', 'Build caching', 'Source jumps'],
 }
 
 export const projects: Project[] = [

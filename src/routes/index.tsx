@@ -230,7 +230,7 @@ function Index() {
 
       <section className="flex flex-col pt-12">
         <DitherRule />
-        <h2 className="text-xl font-bold py-6">Skills & Technology</h2>
+        <h2 className="text-xl font-bold py-6">Skills</h2>
         <DitherRule />
         <div className="flex flex-col gap-4 pt-6">
           {Object.entries(skillGroups).map(([group, skills]) => (
