@@ -273,7 +273,23 @@ function Index() {
         </div>
       </section>
 
-      <footer className="flex flex-col items-center gap-6 py-24 text-center text-app-text-muted">
+      <footer className="relative flex flex-col items-center gap-6 py-24 text-center text-app-text-muted">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+          <img
+            src="/koi-kohaku.svg"
+            alt=""
+            width="72"
+            height="42"
+            className="absolute top-7 left-[10%] w-12 opacity-70 sm:left-[13%] sm:w-[72px]"
+          />
+          <img
+            src="/koi-sanke.svg"
+            alt=""
+            width="60"
+            height="36"
+            className="absolute right-[10%] bottom-7 w-10 opacity-65 sm:right-[13%] sm:w-[60px]"
+          />
+        </div>
         <span className="quote-mark text-4xl text-app-text-subtle" aria-hidden="true">“</span>
         <blockquote className="max-w-md text-lg italic leading-relaxed">
           Doubt is a fog of your own making; the path becomes clear the moment you take the first step.
