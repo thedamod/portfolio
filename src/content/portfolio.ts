@@ -48,11 +48,20 @@ export const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/abhiram-damodara-699031426/', value: 'LinkedIn' },
 ]
 
-export const skillGroups = {
-  Frontend: ['React', 'Next', 'Tailwind', 'Shadcn', 'Motion', 'Typescript', 'Javascript', 'Zustand'],
-  Backend: ['Express', 'Node', 'PostgreSQL', 'Redis', 'Railway', 'AI SDK', 'Codex'],
-  Tools: ['Git', 'Github', 'Postman', 'Vercel'],
-}
+export const skills = [
+  {
+    title: 'Desktop and mobile interfaces',
+    evidence: 'Built Rivet’s repository browser and pull request views for desktop and Android using a shared GitHub integration.',
+  },
+  {
+    title: 'Search and background processing',
+    evidence: 'Made PDFs and lecture transcripts searchable in Avenire and built background jobs that run study tasks on a schedule.',
+  },
+  {
+    title: 'Collaborative editors and build tools',
+    evidence: 'Built CoTeX with live cursors, cached LaTeX builds, and navigation from compiler errors and the PDF preview back to source.',
+  },
+]
 
 export const projects: Project[] = [
   {
