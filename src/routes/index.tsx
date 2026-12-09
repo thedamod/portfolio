@@ -7,7 +7,7 @@ import { SiteMasthead } from '../components/site-masthead'
 import { ProjectGrid } from '../components/project-grid'
 import { QuoteKoi } from '../components/quote-koi'
 import { getRecentBlogs } from '../content/blog-metadata'
-import { patentWork, profile, homepageProjects, siteDescription, skills, socialLinks } from '../content/portfolio'
+import { patentWork, profile, homepageProjects, siteDescription, skillGroups, socialLinks } from '../content/portfolio'
 import { getOgImageUrl } from '../lib/og'
 import { usePrefersReducedMotion } from '../lib/dither/motion'
 
@@ -228,18 +228,15 @@ function Index() {
         </div>
       </section>
 
-      <section aria-labelledby="skills-heading" className="flex flex-col pt-12">
+      <section className="flex flex-col pt-12">
         <DitherRule />
-        <h2 id="skills-heading" className="text-xl font-bold py-6">Skills</h2>
+        <h2 className="text-xl font-bold py-6">Skills</h2>
         <DitherRule />
-        <ul className="divide-y divide-app-border">
-          {skills.map(({ title, evidence }) => (
-            <li key={title} className="grid gap-1 py-4 first:pt-6 last:pb-0 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
-              <h3 className="text-sm font-semibold leading-relaxed text-app-heading">{title}</h3>
-              <p className="max-w-[38rem] text-sm leading-relaxed text-app-text-muted">{evidence}</p>
-            </li>
+        <div className="flex flex-col gap-4 pt-6">
+          {Object.entries(skillGroups).map(([group, skills]) => (
+            <SkillRow key={group} label={group} skills={skills} />
           ))}
-        </ul>
+        </div>
       </section>
 
       <section className="flex flex-col pt-12">
@@ -291,5 +288,16 @@ function Index() {
 
       <DitherRule />
     </main>
+  )
+}
+
+function SkillRow({ label, skills }: { label: string; skills: string[] }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="text-[10px] uppercase tracking-[0.28em] text-app-text-subtle">{label}</h3>
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-app-text-muted">
+        {skills.map((skill) => <li key={skill}>{skill}</li>)}
+      </ul>
+    </div>
   )
 }
