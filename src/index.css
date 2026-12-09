@@ -1210,3 +1210,18 @@ figure[data-rehype-pretty-code-figure] code>[data-line] {
     }
   }
 }
+
+.quote-koi-veil {
+  position: absolute;
+  z-index: -1;
+  inset: -2rem -1.25rem;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-app-bg) 84%, transparent);
+  backdrop-filter: blur(10px);
+  mask-image: radial-gradient(ellipse closest-side, #000 60%, transparent 100%);
+}
+
+.quote-koi-veil ~ blockquote,
+.quote-koi-veil ~ p {
+  text-shadow: 0 0 4px var(--color-app-bg), 0 0 9px var(--color-app-bg);
+}

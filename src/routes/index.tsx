@@ -5,6 +5,7 @@ import { GitHubHeatmap } from '../components/github-heatmap'
 import { DitherSky } from '../components/dither-sky'
 import { SiteMasthead } from '../components/site-masthead'
 import { ProjectGrid } from '../components/project-grid'
+import { QuoteKoi } from '../components/quote-koi'
 import { getRecentBlogs } from '../content/blog-metadata'
 import { patentWork, profile, homepageProjects, siteDescription, skillGroups, socialLinks } from '../content/portfolio'
 import { getOgImageUrl } from '../lib/og'
@@ -273,12 +274,16 @@ function Index() {
         </div>
       </section>
 
-      <footer className="flex flex-col items-center gap-6 py-24 text-center text-app-text-muted">
-        <span className="quote-mark text-4xl text-app-text-subtle" aria-hidden="true">“</span>
-        <blockquote className="max-w-md text-lg italic leading-relaxed">
-          Doubt is a fog of your own making; the path becomes clear the moment you take the first step.
-        </blockquote>
-        <p className="text-sm">Abhiram Damodara</p>
+      <footer className="relative flex flex-col items-center gap-6 py-24 text-center text-app-text-muted">
+        <QuoteKoi />
+        <div className="relative isolate flex flex-col items-center gap-6">
+          <div aria-hidden="true" className="quote-koi-veil" />
+          <span className="quote-mark text-4xl text-app-text-subtle" aria-hidden="true">“</span>
+          <blockquote className="max-w-md text-lg italic leading-relaxed">
+            Doubt is a fog of your own making; the path becomes clear the moment you take the first step.
+          </blockquote>
+          <p className="text-sm">Abhiram Damodara</p>
+        </div>
       </footer>
 
       <DitherRule />
