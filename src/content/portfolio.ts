@@ -49,9 +49,9 @@ export const socialLinks = [
 ]
 
 export const skillGroups = {
-  'Desktop and mobile · Rivet': ['Repository browsing', 'Pull request views', 'Shared GitHub integration'],
-  'Search and background jobs · Avenire': ['PDF and lecture transcript indexing', 'Scheduled study tasks'],
-  'Editors and build tools · CoTeX': ['Live cursors', 'Cached LaTeX builds', 'Jump to source from errors and PDFs'],
+  'Apps · Rivet': ['Desktop UI', 'Mobile UI', 'GitHub API'],
+  'Search · Avenire': ['PDF indexing', 'Transcript search', 'Job scheduling'],
+  'Editor tooling · CoTeX': ['Live cursors', 'Build caching', 'Source jumps'],
 }
 
 export const projects: Project[] = [
