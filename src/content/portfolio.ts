@@ -102,7 +102,7 @@ export const projects: Project[] = [
     ],
     tags: ['Godot', 'GDScript', 'Puzzle-platformer'],
     screenshots: [
-      { src: '/projects/screenshots/meridian/title.webp', alt: 'Meridian’s opening menu beside the seated courier, with a moonlit relay in the distance', label: 'Opening menu' },
+      { src: '/projects/screenshots/meridian/title.webp', alt: 'Meridian’s opening menu beside a pixel-art courier holding a bird, with a misty waterwheel behind him', label: 'Opening menu' },
       { src: '/projects/screenshots/meridian/courier.webp', alt: 'Close-up of the courier standing at the edge of the spillway beneath a shaft of light', label: 'At the spillway’s edge' },
       { src: '/projects/screenshots/meridian/orbit.webp', alt: 'The courier orbiting a gravity anchor above the spillway', label: 'Gravity anchors' },
       { src: '/projects/screenshots/meridian/shaft.webp', alt: 'The courier crossing an industrial shaft lined with grapple pins', label: 'The air shaft' },
