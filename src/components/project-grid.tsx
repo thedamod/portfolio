@@ -1,4 +1,5 @@
-import { ArrowUpRight, Github, Maximize2, X } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { ArrowUpRight, Github, Maximize2, Play, X } from 'lucide-react'
 import { Dialog } from 'radix-ui'
 import type { Project } from '../content/portfolio'
 import { ProjectGallery } from './project-gallery'
@@ -29,7 +30,9 @@ function ProjectCard({ project, heading: Heading }: { project: Project; heading:
                 <img className="project-card-icon" src={project.icon} alt="" loading="lazy" decoding="async" />
               )}
             </span>
-            <span className="project-card-expand" aria-hidden="true"><Maximize2 size={14} /></span>
+            <span className="project-card-expand" aria-hidden="true">
+              {project.playUrl ? <Play size={14} /> : <Maximize2 size={14} />}
+            </span>
           </button>
         </Dialog.Trigger>
         <ProjectDetails project={project} />
@@ -73,33 +76,93 @@ function ProjectTags({ tags }: { tags: string[] }) {
 }
 
 function ProjectDetails({ project }: { project: Project }) {
+  const [playing, setPlaying] = useState(false)
+  const dialog = useRef<HTMLDivElement>(null)
+
+  function stopPlaying() {
+    if (dialog.current && document.fullscreenElement === dialog.current) {
+      void document.exitFullscreen().catch(() => {})
+    }
+    dialog.current?.focus({ preventScroll: true })
+    setPlaying(false)
+  }
+
+  function startPlaying() {
+    dialog.current?.focus({ preventScroll: true })
+    setPlaying(true)
+    void dialog.current?.requestFullscreen?.().catch(() => {})
+  }
+
   return (
     <Dialog.Portal>
       <Dialog.Overlay className="project-dialog-overlay" />
-      <Dialog.Content className="project-dialog">
-        <div className="flex items-start justify-between gap-4">
+      <Dialog.Content
+        ref={dialog}
+        className={playing ? 'project-dialog project-dialog-playing' : 'project-dialog'}
+        onCloseAutoFocus={() => setPlaying(false)}
+        onEscapeKeyDown={(event) => {
+          if (playing) {
+            event.preventDefault()
+            stopPlaying()
+          }
+        }}
+      >
+        <div className={playing ? 'sr-only' : 'flex items-start justify-between gap-4'}>
           <div className="min-w-0">
             <Dialog.Title className="text-2xl font-bold tracking-tight">{project.title}</Dialog.Title>
             <Dialog.Description className="mt-3 text-sm leading-6 text-app-text-muted">
               {project.summary}
             </Dialog.Description>
           </div>
-          <Dialog.Close className="project-dialog-close" aria-label="Close project details">
-            <X size={18} aria-hidden="true" />
-          </Dialog.Close>
+          {playing ? null : (
+            <Dialog.Close className="project-dialog-close" aria-label="Close project details">
+              <X size={18} aria-hidden="true" />
+            </Dialog.Close>
+          )}
         </div>
 
-        {project.screenshots?.length ? (
-          <ProjectGallery screenshots={project.screenshots} projectTitle={project.title} />
-        ) : null}
+        {playing && project.playUrl ? (
+          <>
+            <button
+              type="button"
+              className="project-game-exit"
+              aria-label={`Exit ${project.title}`}
+              title="Exit game"
+              onClick={stopPlaying}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+            <iframe
+              src={project.playUrl}
+              title={`Play ${project.title}`}
+              className="project-game-frame"
+              allow="autoplay; gamepad"
+              onLoad={(event) => {
+                if (document.activeElement === dialog.current) event.currentTarget.focus({ preventScroll: true })
+              }}
+            />
+          </>
+        ) : (
+          <>
+            {project.playUrl ? (
+              <div className="project-game-launch">
+                <button type="button" className="project-play-button" onClick={startPlaying}>Play fullscreen</button>
+                <p className="text-app-text-muted">Use a keyboard or controller.</p>
+              </div>
+            ) : null}
 
-        <ProjectLinks project={project} />
+            {project.screenshots?.length ? (
+              <ProjectGallery screenshots={project.screenshots} projectTitle={project.title} />
+            ) : null}
 
-        <ol className="list-decimal space-y-2 border-t border-app-border pt-5 pl-5 text-sm leading-6 text-app-text-muted">
-          {project.details.map((detail) => <li key={detail}>{detail}</li>)}
-        </ol>
+            <ProjectLinks project={project} />
 
-        <ProjectTags tags={project.tags} />
+            <ol className="list-decimal space-y-2 border-t border-app-border pt-5 pl-5 text-sm leading-6 text-app-text-muted">
+              {project.details.map((detail) => <li key={detail}>{detail}</li>)}
+            </ol>
+            <ProjectTags tags={project.tags} />
+          </>
+        )}
       </Dialog.Content>
     </Dialog.Portal>
   )

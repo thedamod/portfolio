@@ -13,6 +13,7 @@ export type Project = {
   screenshots?: ProjectScreenshot[]
   previewCount?: number
   liveUrl?: string
+  playUrl?: string
   sourceUrl?: string
   featured?: boolean
 }
@@ -89,6 +90,24 @@ export const projects: Project[] = [
       { src: '/projects/screenshots/cotex/compiler-error.webp', alt: 'Full CoTeX workspace showing an undefined LaTeX command on line 4 of introduction.tex beside the last compiled PDF', label: 'Compiler error source and PDF preview' },
       { src: '/projects/screenshots/cotex/pdf-preview.webp', alt: 'CoTeX showing LaTeX source beside a compiled PDF of a demo research paper', label: 'Source and PDF preview' },
     ],
+  },
+  {
+    title: 'Meridian',
+    icon: '/projects/icons/meridian.svg',
+    summary: 'A 2D puzzle-platformer about a courier crossing an abandoned hydroelectric facility. Swing around gravity anchors, grapple across gaps, and bring its machinery back to life.',
+    details: [
+      'Explore a connected spillway, machine hall, and observatory ridge, with return rails and unlockable shortcuts.',
+      'Carry momentum out of an orbit or a grapple to reach the next ledge. Complete full turns around marked anchors to power gates.',
+      'Find 15 optional shards and follow your progress on the in-game map.',
+    ],
+    tags: ['Godot', 'GDScript', 'Puzzle-platformer'],
+    screenshots: [
+      { src: '/projects/screenshots/meridian/title.webp', alt: 'Meridian’s opening menu beside the seated courier, with a moonlit relay in the distance', label: 'Opening menu' },
+      { src: '/projects/screenshots/meridian/courier.webp', alt: 'Close-up of the courier standing at the edge of the spillway beneath a shaft of light', label: 'At the spillway’s edge' },
+      { src: '/projects/screenshots/meridian/orbit.webp', alt: 'The courier orbiting a gravity anchor above the spillway', label: 'Gravity anchors' },
+      { src: '/projects/screenshots/meridian/shaft.webp', alt: 'The courier crossing an industrial shaft lined with grapple pins', label: 'The air shaft' },
+    ],
+    playUrl: 'https://meridian.damod.space/',
   },
   {
     title: 'Chromium Tools',
@@ -184,18 +203,6 @@ export const projects: Project[] = [
       { src: '/projects/screenshots/arcaine/run-2-metrics.webp', alt: 'Arcaine Run 2 training metrics', label: 'Run 2 training metrics' },
       { src: '/projects/screenshots/arcaine/training-loss.webp', alt: 'Arcaine training loss overview', label: 'Training loss overview' },
     ],
-  },
-  {
-    title: 'Autonomous Rover',
-    icon: '/projects/icons/rover.svg',
-    summary: 'A custom smart rover designed to operate independently with environmental awareness, telemetry, and live obstacle detection.',
-    details: [
-      'Internet connected control and telemetry.',
-      'Temperature sensing and live monitoring.',
-      'Obstacle collision detection system.',
-      'Custom frontend dashboard for live interaction.',
-    ],
-    tags: ['Hardware', 'Control', 'Systems'],
   },
 ]
 
